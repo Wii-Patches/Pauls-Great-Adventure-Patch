@@ -23,6 +23,8 @@ rm -rf "$W/build/c6"; wszst x -q "$W/wad/00000006.app" -d "$W/build/c6"
 cp "$W/build/c6/strapImage_En_LZ.bin" "$W/build/c6/strapImage_jp_LZ.bin"
 wszst create "$W/build/c6" --u8 -q -o -d "$W/wadbuild/00000006.app"
 mkdir -p "$O"
-rm -f "$O/paul_en.wad"; Sharpii WAD -p "$W/wadbuild" "$O/paul_en.wad" >/dev/null
+rm -f "$O/paul_en.wad"
+Sharpii WAD -p "$W/wadbuild" "$O/paul_en.wad" >/dev/null
+"$PY" -I "$T/regionfree.py" "$O/paul_en.wad"
 xdelta3 -e -f -9 -s "$W/clean.wad" "$O/paul_en.wad" "$O/Paul_no_Daibouken_EN.xdelta"
 ls -la "$O"

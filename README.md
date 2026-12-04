@@ -36,7 +36,7 @@ xdelta3 -d -s "Chindouchuu!! Paul no Daibouken (Japan) (WiiWare).wad" Paul_no_Da
 
 Install `paul_en.wad` with a WAD manager on a Wii (or vWii), or open it in Dolphin.
 
-The title ID and region are the same as the original (Japanese), so on real hardware you need a Japanese console or a region-free setup, just as with the original game.
+The patched WAD is region free, so it installs and runs on Wii (and vWii) consoles of any region. Its TMD is fakesigned, so install it with a WAD manager running on an IOS with signature checks patched out (as with any modified WAD). The title ID (WPDJ) is unchanged.
 
 ## Building from source
 
@@ -65,6 +65,7 @@ FONT_DIR=/path/to/fonts tools/make_patch.sh
 | `tools/images.py`, `tools/signs.py`, `tools/pixfont.py` | Title logo, disclaimers, signboards, HOME Menu controls page |
 | `tools/dol.py` | Patches Shift-JIS strings in the main DOL |
 | `tools/channel.py` | Wii Menu channel banner, icon and name |
+| `tools/regionfree.py` | Makes the packed WAD region free and fakesigns its TMD |
 | `tools/homemenu.py` | Switches the HOME Menu to its English text |
 | `tools/lz.py` | Nintendo LZ10/LZ11 (de)compression |
 | `tools/dolstr.py` | Lists Shift-JIS strings in a DOL (for finding new text) |
