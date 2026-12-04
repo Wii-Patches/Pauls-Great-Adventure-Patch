@@ -38,6 +38,37 @@ Install `paul_en.wad` with a WAD manager on a Wii (or vWii), or open it in Dolph
 
 The title ID and region are the same as the original (Japanese), so on real hardware you need a Japanese console or a region-free setup, just as with the original game.
 
+## Building from source
+
+The `tools/` folder rebuilds the patched WAD and the xdelta from the clean WAD. No game data is included.
+
+You need:
+
+- Python 3 with Pillow and NumPy (`pip install pillow numpy`)
+- [Wiimms SZS Tools](https://szs.wiimm.de/) (`wszst`, `wimgt`)
+- [Sharpii](https://github.com/TheShadowEevee/Sharpii-NetCore) (`Sharpii` on your `PATH`)
+- `xdelta3`
+- The FOT-Rodin NTLG Pro (M, DB, B, EB, UB) and FOT-Matisse Pro M fonts. Point `FONT_DIR` at the folder that holds them (default `~/Library/Fonts`).
+
+```
+tools/setup.sh "Chindouchuu!! Paul no Daibouken (Japan) (WiiWare).wad"
+FONT_DIR=/path/to/fonts tools/make_patch.sh
+```
+
+`setup.sh` unpacks the WAD into `work/`; `make_patch.sh` writes `out/paul_en.wad` and `out/Paul_no_Daibouken_EN.xdelta`. Set `PYTHON` to use a specific interpreter (for example a virtualenv).
+
+| File | What it does |
+|---|---|
+| `tools/spec.py` | All translations: gag captions, script text, DOL strings, credits |
+| `tools/build.py` | Re-letters the caption sheets, patches scripts and textures |
+| `tools/render.py` | Caption lettering (fill, outline, shadow) |
+| `tools/images.py`, `tools/signs.py`, `tools/pixfont.py` | Title logo, disclaimers, signboards, HOME Menu controls page |
+| `tools/dol.py` | Patches Shift-JIS strings in the main DOL |
+| `tools/channel.py` | Wii Menu channel banner, icon and name |
+| `tools/homemenu.py` | Switches the HOME Menu to its English text |
+| `tools/lz.py` | Nintendo LZ10/LZ11 (de)compression |
+| `tools/dolstr.py` | Lists Shift-JIS strings in a DOL (for finding new text) |
+
 ## Notes
 
 - The patch is fairly large (~31 MB) because WAD contents are encrypted, so every changed byte scrambles the whole block around it.
