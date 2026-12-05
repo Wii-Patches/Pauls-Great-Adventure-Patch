@@ -75,3 +75,12 @@ FONT_DIR=/path/to/fonts tools/make_patch.sh
 - The patch is fairly large (~31 MB) because WAD contents are encrypted, so every changed byte scrambles the whole block around it.
 - Puns and Kansai-dialect jokes are adapted into English rather than translated literally.
 - No game data is included in this repository; you need your own copy of the game.
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
